@@ -1,0 +1,21 @@
+{
+  "name": "finderlaunch",
+  "displayName": "FinderLaunch",
+  "version": "1.0.0",
+  "description": "Compare launch platforms and launch a product on FinderLaunch from your AI assistant.",
+  "author": {
+    "name": "FinderLaunch",
+    "url": "https://finderlaunch.com"
+  },
+  "homepage": "https://finderlaunch.com/developers",
+  "repository": "https://github.com/pushkarsingh32/finderlaunch-skill",
+  "license": "MIT",
+  "keywords": [
+    "product-launch",
+    "launch-platforms",
+    "startup",
+    "marketing",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://finderlaunch.com/privacy"
+}

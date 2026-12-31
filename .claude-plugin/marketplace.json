@@ -1,0 +1,15 @@
+{
+  "name": "finderlaunch-skill",
+  "description": "The FinderLaunch skill and its read-only server.",
+  "owner": {
+    "name": "FinderLaunch",
+    "url": "https://finderlaunch.com"
+  },
+  "plugins": [
+    {
+      "name": "finderlaunch",
+      "source": "./",
+      "description": "Compare launch platforms and launch a product on FinderLaunch from your AI assistant."
+    }
+  ]
+}

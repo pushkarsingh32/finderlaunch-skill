@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finderlaunch-public": {
+      "type": "http",
+      "url": "https://finderlaunch.com/api/mcp/public"
+    }
+  }
+}
