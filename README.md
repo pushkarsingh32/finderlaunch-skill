@@ -64,6 +64,13 @@ The API never charges you. For Premium it returns a checkout link that you open 
 
 The API reference is at https://finderlaunch.com/developers. FinderLaunch is part of its own platform comparison, so check the other platforms' pages before you decide.
 
+## What it sends
+
+- Everything goes to `https://finderlaunch.com` and nowhere else. The repository has no scripts, hooks or tracking of its own.
+- Looking things up sends your search words or a website address.
+- Launching sends the product details you approved, together with your API key. They become a public product page.
+- The skill reads the key from `FINDERLAUNCH_API_KEY`. The read-only server never asks for it.
+
 ## Links
 
 [Privacy](https://finderlaunch.com/privacy) · [Terms](https://finderlaunch.com/terms) · [Report a problem](SECURITY.md) · [MIT license](LICENSE)
