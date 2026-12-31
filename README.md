@@ -47,7 +47,7 @@ Don't paste the key into a chat or commit it to a repository.
 
 | Launch | Price | When it goes live |
 | --- | --- | --- |
-| Free | $0, no badge or link back needed | 65 or more days after you submit. The wait grows as more makers book. |
+| Free | $0, no badge or link back needed | On the date shown before you confirm |
 | Premium | $4.99 once | On a day you choose |
 
 The API never charges you. For Premium it returns a checkout link that you open yourself. Adult products, gambling and random chats with strangers are not accepted.
