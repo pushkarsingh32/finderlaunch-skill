@@ -17,20 +17,20 @@ If an MCP server named `finderlaunch` is connected, use its tools (`list_categor
 
 3. **Categories.** `curl -s https://finderlaunch.com/api/v1/categories` and pick 1 to 3 slugs from that list only. Unknown slugs are rejected.
 
-4. **Confirm.** Show the user the JSON body you will send, the launch tier, and the launch date. Send nothing until they approve it: a launch creates a public product page.
+4. **Confirm.** Read the first open free day on https://finderlaunch.com/pricing. Show the user the exact JSON body, with `launch_tier` and `launch_date` always in it: left out, the API books a free launch on the earliest day. Say that if the chosen free day is full by the time of booking, the API books the next open day. Link https://finderlaunch.com/terms and set `accept_terms` to `true` only after the user agrees to those terms. Send nothing until they approve all of it: a launch creates a public product page.
 
-5. **Launch.**
+5. **Launch.** Write the approved JSON to a new temporary file, never over an existing one, and delete it after the answer.
 
    ```bash
    curl -s -X POST https://finderlaunch.com/api/v1/launches \
      -H "Authorization: Bearer $FINDERLAUNCH_API_KEY" \
      -H "Content-Type: application/json" \
-     -d @launch.json
+     -d @"$LAUNCH_FILE"
    ```
 
-   201 returns `status`, `launch_date` and `finderlaunch_url`. A 400 lists each bad field under `error.issues`: fix those fields and resend. A 429 means the hourly limit is spent: tell the user when to retry rather than looping.
+   201 returns `status`, `launch_date` and `finderlaunch_url`. A 400 lists each bad field under `error.issues`: fix those fields, show the new JSON, and resend only after the user approves it again. A 409 means the product already has a launch, or free launches are paused: report it, and never switch to paid without asking. After a timeout, check `GET /api/v1/me/launches` before trying again, so the product isn't booked twice. A 429 means the hourly limit is spent: tell the user when to retry rather than looping.
 
-6. **Report.** Give the user `finderlaunch_url`, `launch_date` and `next_step` from the response.
+6. **Report.** Give the user `finderlaunch_url`, `launch_date` and `next_step` from the response. If `launch_date` differs from the approved one, say so.
 
 ## Premium launches
 
